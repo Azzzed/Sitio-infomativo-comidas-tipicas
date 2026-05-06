@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portal interactivo del sector gastronómico de Bucaramanga">
+    <title>Sabores de Bucaramanga - Portal Gastronómico</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    
+    <link rel="stylesheet" href="Css/styles.css">
+
+</head>
+<body>
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed w-full top-0 z-50 transition-all duration-300">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-utensils text-3xl text-gray-700"></i>
+                    <h1 class="text-2xl font-bold text-gray-800">Sabores de Bucaramanga</h1>
+                </div>
+                
+                <div class="hidden md:flex space-x-8 menu-desktop">
+                    <a href="#inicio" class="nav-link text-gray-700 hover:text-gray-900 font-medium transition-colors">Inicio</a>
+                    <a href="#servicios" class="nav-link text-gray-700 hover:text-gray-900 font-medium transition-colors">Restaurantes</a>
+                    <a href="#galeria" class="nav-link text-gray-700 hover:text-gray-900 font-medium transition-colors">Galería</a>
+                    <a href="#contacto" class="nav-link text-gray-700 hover:text-gray-900 font-medium transition-colors">Contacto</a>
+                </div>
+                
+                <button id="menuToggle" class="md:hidden text-gray-700 text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+            <div class="container mx-auto px-4 py-4 flex flex-col space-y-3">
+                <a href="#inicio" class="nav-link text-gray-700 hover:text-gray-900 font-medium">Inicio</a>
+                <a href="#servicios" class="nav-link text-gray-700 hover:text-gray-900 font-medium">Restaurantes</a>
+                <a href="#galeria" class="nav-link text-gray-700 hover:text-gray-900 font-medium">Galería</a>
+                <a href="#contacto" class="nav-link text-gray-700 hover:text-gray-900 font-medium">Contacto</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero-section flex items-center pt-20">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="fade-in">
+                    <h2 class="text-5xl md:text-6xl font-bold text-gray-800 mb-6">Descubre los Mejores Sabores de Bucaramanga</h2>
+                    <p class="text-xl text-gray-600 mb-8">Conectamos los mejores restaurantes de la ciudad con comensales que buscan experiencias gastronómicas únicas.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <button class="bg-gray-800 text-white px-8 py-3 rounded-lg font-semibold hover:bg-gray-700 transition-all shadow-lg">
+                            <i class="fas fa-search mr-2"></i>Explorar Restaurantes
+                        </button>
+                        <button class="bg-white text-gray-800 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-all border-2 border-gray-800">
+                            <i class="fas fa-play mr-2"></i>Ver Video
+                        </button>
+                    </div>
+                    
+                    <!-- Weather Widget (API Integration) -->
+                    <div id="weatherWidget" class="weather-widget mt-8">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="font-semibold text-gray-700 mb-1">Clima en Bucaramanga</h3>
+                                <p id="weatherTemp" class="text-2xl font-bold text-gray-800">Cargando...</p>
+                            </div>
+                            <div id="weatherIcon" class="text-5xl">
+                                <i class="fas fa-cloud-sun text-gray-600"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&q=80" 
+                     alt="Gastronomía Bucaramanga" 
+                     class="rounded-2xl h-96 w-full object-cover shadow-2xl">
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-4xl font-bold text-center text-gray-800 mb-4">Experiencia Gastronómica</h2>
+                <p class="text-center text-gray-600 mb-8">Descubre la riqueza culinaria de nuestra ciudad</p>
+                
+                <div class="rounded-2xl overflow-hidden shadow-2xl img-placeholder h-96">
+                    <video src="Imgs/VideoGastronomia.mp4" controls autoplay muted></video>
+                    <!-- Aquí irá tu video: <video controls src="tu-video.mp4"></video> -->
+                </div>
+                
+                <!-- Audio Section -->
+                <div class="mt-8 bg-gray-50 p-6 rounded-xl">
+                    <h3 class="font-semibold text-gray-800 mb-4 flex items-center">
+                        <i class="fas fa-podcast mr-3 text-gray-600"></i>
+                        Podcast: Historias de Sabor
+                    </h3>
+                    <div class="bg-white p-4 rounded-lg shadow">
+                        <p class="text-sm text-gray-600 mb-2">Episodio 1: Tradición Santandereana</p>
+                        <audio controls src="Audio/PodcastComidaTipica.mp3" class="w-full"></audio>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Restaurantes/Servicios Section con Swiper -->
+    <section id="servicios" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center text-gray-800 mb-4 relative inline-block section-title">Restaurantes Destacados</h2>
+            <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">Explora nuestra selección de los mejores establecimientos gastronómicos de Bucaramanga</p>
+            
+            <!-- Swiper Carousel -->
+            <div class="swiper restaurantSwiper mb-12">
+                <div class="swiper-wrapper" id="restaurantCards">
+                    <!-- Los restaurantes se cargarán dinámicamente desde JSON -->
+                </div>
+                <div class="swiper-pagination"></div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+            </div>
+            
+            <!-- Grid de Productos -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="productGrid">
+                <!-- Los productos se cargarán dinámicamente -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Galería Multimedia -->
+    <section id="galeria" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center text-gray-800 mb-4 relative inline-block section-title mx-auto">Galería</h2>
+            <p class="text-center text-gray-600 mb-12">Momentos capturados de nuestras experiencias culinarias</p>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <div class="gallery-item img-placeholder h-64">
+                    <img src="Imgs/bandejapaisa.gif" alt="Bandeja Paisa" class="w-full h-full object-cover">
+                </div>
+                <div class="gallery-item img-placeholder h-64">
+                    <img src="Imgs/hormigas.jpg" alt="Hormigas Culonas" class="w-full h-full object-cover">
+                </div>
+                <div class="gallery-item img-placeholder h-64">
+                    <img src="Imgs/obleas.avif" alt="Obleas Artesanales" class="w-full h-full object-cover">
+                </div>
+                <div class="gallery-item img-placeholder h-64">
+                    <img src="Imgs/mute.gif" alt="Mute Santandereano" class="w-full h-full object-cover">
+                </div>
+                <div class="gallery-item img-placeholder h-64">
+                    <img src="Imgs/cafe-2.webp" alt="Café Premium" class="w-full h-full object-cover">
+                </div>
+                <div class="gallery-item img-placeholder h-64">
+                    <img src="Imgs/arepa.webp" alt="Arepa Santandereana" class="w-full h-full object-cover">
+                </div>
+                <div class="gallery-item img-placeholder h-64">
+                    <img src="Imgs/fogon.jpg" alt="Arepa Santandereana" class="w-full h-full object-cover">
+                </div>
+                <div class="gallery-item img-placeholder h-64">
+                    <img src="Imgs/sushi-roll.jpg" alt="Arepa Santandereana" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formulario de Contacto -->
+    <section id="contacto" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-4xl font-bold text-center text-gray-800 mb-4 relative inline-block section-title mx-auto">Contacto</h2>
+                <p class="text-center text-gray-600 mb-12">¿Tienes preguntas? Estamos aquí para ayudarte</p>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-white p-8 rounded-2xl shadow-lg">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-6">Envíanos un Mensaje</h3>
+                        
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label class="block text-gray-700 font-medium mb-2">
+                                    <i class="fas fa-user mr-2"></i>Nombre Completo *
+                                </label>
+                                <input type="text" name="nombre" class="form-input" required>
+                                <span class="error-message">Por favor ingresa tu nombre</span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="block text-gray-700 font-medium mb-2">
+                                    <i class="fas fa-envelope mr-2"></i>Email *
+                                </label>
+                                <input type="email" name="email" class="form-input" required>
+                                <span class="error-message">Por favor ingresa un email válido</span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="block text-gray-700 font-medium mb-2">
+                                    <i class="fas fa-phone mr-2"></i>Teléfono *
+                                </label>
+                                <input type="tel" name="telefono" class="form-input" required>
+                                <span class="error-message">Por favor ingresa tu teléfono</span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="block text-gray-700 font-medium mb-2">
+                                    <i class="fas fa-list mr-2"></i>Tipo de Consulta *
+                                </label>
+                                <select name="tipo" class="form-input" required>
+                                    <option value="">Selecciona una opción</option>
+                                    <option value="informacion">Información General</option>
+                                    <option value="reserva">Reservas</option>
+                                    <option value="sugerencia">Sugerencias</option>
+                                    <option value="otro">Otro</option>
+                                </select>
+                                <span class="error-message">Por favor selecciona un tipo de consulta</span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="block text-gray-700 font-medium mb-2">
+                                    <i class="fas fa-comment mr-2"></i>Mensaje *
+                                </label>
+                                <textarea name="mensaje" class="form-input" rows="4" required></textarea>
+                                <span class="error-message">Por favor ingresa tu mensaje</span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="block text-gray-700 font-medium mb-2">
+                                    <i class="fas fa-paperclip mr-2"></i>Adjuntar Archivo
+                                </label>
+                                <input type="file" name="archivo" class="form-input" accept=".pdf,.jpg,.png">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="flex items-start">
+                                    <input type="checkbox" name="newsletter" class="mt-1 mr-2">
+                                    <span class="text-sm text-gray-600">Deseo recibir novedades y promociones</span>
+                                </label>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="flex items-start">
+                                    <input type="checkbox" name="terminos" class="mt-1 mr-2" required>
+                                    <span class="text-sm text-gray-600">Acepto los términos y condiciones *</span>
+                                </label>
+                                <span class="error-message">Debes aceptar los términos</span>
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-gray-800 text-white py-3 rounded-lg font-semibold hover:bg-gray-700 transition-all shadow-lg">
+                                <i class="fas fa-paper-plane mr-2"></i>Enviar Mensaje
+                            </button>
+                        </form>
+                        
+                        <div id="formSuccess" class="hidden mt-6 p-4 bg-green-100 text-green-700 rounded-lg">
+                            <i class="fas fa-check-circle mr-2"></i>¡Mensaje enviado con éxito!
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="bg-white p-8 rounded-2xl shadow-lg mb-6">
+                            <h3 class="text-xl font-bold text-gray-800 mb-4">Información de Contacto</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-start">
+                                    <i class="fas fa-map-marker-alt text-gray-600 mt-1 mr-3"></i>
+                                    <div>
+                                        <p class="font-semibold text-gray-800">Dirección</p>
+                                        <p class="text-gray-600">Bucaramanga, Santander</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <i class="fas fa-phone text-gray-600 mt-1 mr-3"></i>
+                                    <div>
+                                        <p class="font-semibold text-gray-800">Teléfono</p>
+                                        <p class="text-gray-600">+57 300 123 4567</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <i class="fas fa-envelope text-gray-600 mt-1 mr-3"></i>
+                                    <div>
+                                        <p class="font-semibold text-gray-800">Email</p>
+                                        <p class="text-gray-600">info@saboresbucaramanga.com</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white p-8 rounded-2xl shadow-lg">
+                            <h3 class="text-xl font-bold text-gray-800 mb-4">Síguenos</h3>
+                            <div class="flex space-x-4">
+                                <a href="#" class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center hover:bg-gray-800 hover:text-white transition-all">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                                <a href="#" class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center hover:bg-gray-800 hover:text-white transition-all">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                                <a href="#" class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center hover:bg-gray-800 hover:text-white transition-all">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                                <a href="#" class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center hover:bg-gray-800 hover:text-white transition-all">
+                                    <i class="fab fa-youtube"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Sabores de Bucaramanga</h3>
+                    <p class="text-gray-400">Portal gastronómico líder en la región.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Enlaces</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#inicio" class="text-gray-400 hover:text-white transition-colors">Inicio</a></li>
+                        <li><a href="#servicios" class="text-gray-400 hover:text-white transition-colors">Restaurantes</a></li>
+                        <li><a href="#galeria" class="text-gray-400 hover:text-white transition-colors">Galería</a></li>
+                        <li><a href="#contacto" class="text-gray-400 hover:text-white transition-colors">Contacto</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Recursos</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Blog</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Eventos</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">FAQ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Newsletter</h4>
+                    <p class="text-gray-400 mb-3">Recibe nuestras novedades</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Tu email" class="px-4 py-2 rounded-l-lg flex-1 text-gray-800">
+                        <button class="bg-gray-600 px-4 py-2 rounded-r-lg hover:bg-gray-700 transition-colors">
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 Sabores de Bucaramanga. Proyecto Final - Diseño Web Avanzado</p>
+            </div>
+        </footer>
+    </footer>
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="Scripts/script.js"></script>
+</body>
+</html>
